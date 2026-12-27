@@ -806,8 +806,9 @@ class BackgroundService : LifecycleService(), Preferences.OnPreferenceChangeList
     if (properties.contains(Preferences::experimentalFeatures.name)) {
       // Handle significant motion sensor based on experimental feature toggle
       if (
-          preferences.experimentalFeatures.contains(
-              Preferences.EXPERIMENTAL_FEATURE_REQUEST_LOCATION_ON_SIGNIFICANT_MOTION,
+          SignificantMotionSensor.FAMILY_MOTION_READINGS ||
+              preferences.experimentalFeatures.contains(
+                  Preferences.EXPERIMENTAL_FEATURE_REQUEST_LOCATION_ON_SIGNIFICANT_MOTION,
           )
       ) {
         Timber.d("Significant motion feature enabled, setting up sensor")

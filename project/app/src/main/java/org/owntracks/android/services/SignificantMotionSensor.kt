@@ -57,8 +57,9 @@ class SignificantMotionSensor(
    */
   fun setup() {
     if (
-        !preferences.experimentalFeatures.contains(
-            Preferences.EXPERIMENTAL_FEATURE_REQUEST_LOCATION_ON_SIGNIFICANT_MOTION,
+        !FAMILY_MOTION_READINGS &&
+            !preferences.experimentalFeatures.contains(
+                Preferences.EXPERIMENTAL_FEATURE_REQUEST_LOCATION_ON_SIGNIFICANT_MOTION,
         )
     ) {
       Timber.d("Significant motion sensor disabled (experimental feature not enabled)")
@@ -130,6 +131,18 @@ class SignificantMotionSensor(
         }
     val timeSinceLastRequest = now - lastSignificantMotionLocationRequestTime
 
+    if (
+        FAMILY_MOTION_READINGS &&
+            !isFamilyMotionReadingDue(
+                preferences.monitoring,
+                lastSignificantMotionLocationRequestTime,
+                now,
+            )
+    ) {
+      Timber.d("Significant motion detected, no reading needed now")
+      return
+    }
+
     if (timeSinceLastRequest < minIntervalMs) {
       Timber.d(
           "Significant motion detected but rate limited. " +
@@ -145,5 +158,20 @@ class SignificantMotionSensor(
     } else {
       Timber.e("Missing location permission, cannot request location for significant motion")
     }
+  }
+
+  companion object {
+    // Family Locator: always on, so the first minute of a walk is seen (Significant mode alone reports
+    // only after 100 m).
+    internal const val FAMILY_MOTION_READINGS = true
+    private const val FAMILY_MOTION_INTERVAL_MS = 60_000L
+
+    /**
+     * Battery: the sensor keeps firing while someone walks around the house, so one GPS reading a
+     * minute at most, and none in Move mode, which already takes one every 10 s. [last] is 0 before the
+     * first one.
+     */
+    internal fun isFamilyMotionReadingDue(mode: MonitoringMode, last: Long, now: Long): Boolean =
+        mode == MonitoringMode.Significant && (last == 0L || now - last >= FAMILY_MOTION_INTERVAL_MS)
   }
 }

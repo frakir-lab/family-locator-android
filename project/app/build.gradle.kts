@@ -23,8 +23,8 @@ val googleMapsAPIKey =
 val gmsImplementation: Configuration by configurations.creating
 
 // Family Locator's own version (built from OwnTracks 2.6.0). Bump both for every release.
-val versionNameValue = "1.2.0"
-val familyVersionCode = 10200
+val versionNameValue = "1.2.1"
+val familyVersionCode = 10201
 
 // The family site whose setup links open this app (https://<host>/setup/<token>).
 val familySiteHost: String =
