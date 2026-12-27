@@ -132,6 +132,7 @@ object FamilyAlertChannels {
   // v2: own siren sound (a channel's sound can't change once created, so a new id).
   const val SOS = "family_sos_siren"
   const val PLACES = "family_places"
+  const val OTHER = "family_other"
 
   /** Matches the website's messages: "🚨 SOS from …", "<name> arrived at …", "<name> left …". */
   fun channelFor(text: String): String? =
@@ -170,6 +171,13 @@ object FamilyAlertChannels {
                     .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                     .build())
+            enableVibration(true)
+          })
+    }
+    if (manager.getNotificationChannel(OTHER) == null) {
+      manager.createNotificationChannel(
+          NotificationChannel(OTHER, "Other family alerts", NotificationManager.IMPORTANCE_HIGH).apply {
+            description = "Check-ins, finished drives, low battery and questions from the family."
             enableVibration(true)
           })
     }

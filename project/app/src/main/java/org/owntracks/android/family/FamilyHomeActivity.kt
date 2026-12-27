@@ -29,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -59,6 +58,8 @@ class FamilyHomeActivity : AppCompatActivity(), ServiceStarter by ServiceStarter
   private var leftForMap = false
   /** Sent to the background after the map closed: opening the app again goes back to the map. */
   private var minimized = false
+  /** What the tapped alert was about; used once. */
+  private var alertUrl: String? = null
 
   override fun onCreate(savedInstanceState: Bundle?) {
     enableEdgeToEdge(
@@ -87,7 +88,10 @@ class FamilyHomeActivity : AppCompatActivity(), ServiceStarter by ServiceStarter
         )
       }
     }
-    if (savedInstanceState == null) openFamilyMap()
+    if (savedInstanceState == null) {
+      alertUrl = intent.getStringExtra(FamilyAlertNotifier.EXTRA_URL)
+      openFamilyMap()
+    }
   }
 
   override fun onResume() {
@@ -128,7 +132,8 @@ class FamilyHomeActivity : AppCompatActivity(), ServiceStarter by ServiceStarter
       val url =
           FamilyWeb.signInUrl(base, preferences.username, preferences.password) ?: FamilyWeb.mapUrl(base)
       mapOpen = true
-      FamilyWeb.open(this@FamilyHomeActivity, url.toUri())
+      FamilyWeb.open(this@FamilyHomeActivity, FamilyWeb.withAlert(url, alertUrl))
+      alertUrl = null
       opening = false
     }
   }

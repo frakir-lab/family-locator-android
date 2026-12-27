@@ -84,6 +84,7 @@ import org.owntracks.android.support.RequirementsChecker
 import org.owntracks.android.support.RunThingsOnOtherThreads
 import org.owntracks.android.test.SimpleIdlingResource
 import org.owntracks.android.ui.map.MapActivity
+import org.owntracks.android.family.FamilyAlerts
 import org.owntracks.android.family.FamilyLaunch
 import timber.log.Timber
 
@@ -373,6 +374,8 @@ class BackgroundService : LifecycleService(), Preferences.OnPreferenceChangeList
       when (intent.action) {
         INTENT_ACTION_FAMILY_PING -> {
           scheduleFamilyPing()
+          // In Move mode too: this also collects alerts whose push got lost.
+          FamilyAlerts.sync(this)
           if (preferences.monitoring != MonitoringMode.Move) {
             requestOnDemandLocationUpdate(MessageLocation.ReportType.PING)
           }
@@ -486,6 +489,7 @@ class BackgroundService : LifecycleService(), Preferences.OnPreferenceChangeList
     setupLocationRequest()
     scheduler.scheduleLocationPing()
     scheduleFamilyPing()
+    FamilyAlerts.sync(this)
     significantMotionSensor.setup()
     messageProcessor.initialize()
   }

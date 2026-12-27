@@ -53,12 +53,16 @@
     <!-- Family Locator: asks once to be left out of battery optimisation (setup's last screen). -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- Family alerts: Google Play services only delivers to apps that ask for this. -->
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
 
     <!-- Lets the app find Chrome (or another browser) to show the family map full screen. -->
     <queries>
         <intent>
             <action android:name="android.support.customtabs.action.CustomTabsService" />
         </intent>
+        <!-- Google Play services: wakes the phone for family alerts (FamilyAlerts). -->
+        <package android:name="com.google.android.gms" />
     </queries>
 
     <application
@@ -294,6 +298,17 @@
                 android:name="android.support.customtabs.trusted.SMALL_ICON"
                 android:resource="@drawable/ic_owntracks_80" />
         </service>
+
+        <!-- Alerts from the family server through Google Play services; only it may send these. -->
+        <receiver
+            android:name=".family.FamilyPushReceiver"
+            android:exported="true"
+            android:permission="com.google.android.c2dm.permission.SEND">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+                <action android:name="com.google.android.c2dm.intent.REGISTRATION" />
+            </intent-filter>
+        </receiver>
 
         <!-- Invisible screen that asks Android's "Allow notifications?" question for the family map. -->
         <activity

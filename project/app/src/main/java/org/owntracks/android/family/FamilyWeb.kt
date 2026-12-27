@@ -33,6 +33,20 @@ object FamilyWeb {
 
   fun mapUrl(baseUrl: String) = "${baseUrl.trimEnd('/')}/map"
 
+  /**
+   * Adds what a tapped alert is about (?person=, ?checkin=, ?shareNow=) to the map or sign-in link.
+   * Only these are taken over: any app could send the alert's address here.
+   */
+  fun withAlert(url: String, alertUrl: String?): Uri {
+    val uri = url.toUri()
+    val alert = alertUrl?.toUri()?.takeIf { it.isRelative && it.path == "/map" } ?: return uri
+    val builder = uri.buildUpon()
+    for (key in listOf("person", "checkin", "shareNow")) {
+      alert.getQueryParameter(key)?.let { builder.appendQueryParameter(key, it) }
+    }
+    return builder.build()
+  }
+
   /** Adds ?app=<version> to map and sign-in links so the map's Me tab can show this app's version. */
   private fun withAppVersion(uri: Uri): Uri {
     val path = uri.path ?: return uri
@@ -82,6 +96,8 @@ object FamilyWeb {
    */
   fun open(activity: Activity, target: Uri) {
     val uri = withAppVersion(target)
+    // Notifications may just have been turned on or off.
+    FamilyAlerts.sync(activity)
     val browser = CustomTabsClient.getPackageName(activity, listOf(CHROME), false)
     if (browser == null) {
       openPlain(activity, uri)
