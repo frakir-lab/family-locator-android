@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Family Locator setup screens (family/FamilySetupScreen.kt). English only. -->
+<resources>
+    <string name="family_step_of">Step %1$d of %2$d</string>
+    <string name="family_connected_to">✓ Connected to %1$s</string>
+    <string name="family_your_family">Your family</string>
+    <string name="family_skip">Skip for now</string>
+
+    <string name="family_connect_title">Connect to your family</string>
+    <string name="family_connect_body">Open the setup link your family admin sent you and tap Continue setup. Or copy the link from the message and paste it here.</string>
+    <string name="family_connect_field">Setup link</string>
+    <string name="family_connect_button">Connect</string>
+    <string name="family_connecting">Connecting your phone…</string>
+
+    <string name="family_location_title">Allow location</string>
+    <string name="family_location_body">Tap the button, then choose While using the app. You\'ll allow all the time on the next screen.</string>
+    <string name="family_location_button">Allow location</string>
+
+    <string name="family_background_title">Allow location all the time</string>
+    <string name="family_background_body">Tap the button. On the next screen choose Allow all the time, then go back.</string>
+    <string name="family_background_body_android10">Tap the button, then choose Allow all the time.</string>
+    <string name="family_background_button">Open location setting</string>
+    <string name="family_background_skip_note">Without this, your family only sees where you are while Family Locator is open.</string>
+
+    <string name="family_notifications_title">Allow notifications</string>
+    <string name="family_notifications_body">Family Locator shows a small notice while it shares your location. Tap the button, then tap Allow.</string>
+    <string name="family_notifications_button">Allow notifications</string>
+
+    <string name="family_battery_title">Keep it running</string>
+    <string name="family_battery_body">So your phone doesn\'t pause location sharing to save battery. Tap the button, then tap Allow.</string>
+    <string name="family_battery_button">Allow background use</string>
+    <string name="family_battery_skip_note">Without this, your phone may stop sharing your location after a while.</string>
+
+    <string name="family_sending_title">Sending your first location</string>
+    <string name="family_sending_body">This usually takes a few seconds…</string>
+    <string name="family_done_title">You\'re connected</string>
+    <string name="family_done_body">%1$s can now see where you are, even when your screen is locked. Open Family Locator any time to see your family on the map.</string>
+    <string name="family_done_tip">Leave Family Locator installed. If your phone asks to put it to sleep or remove its permissions, say no.</string>
+    <string name="family_finish">Open family map</string>
+    <string name="family_slow_title">Still waiting for your first location</string>
+    <string name="family_slow_body">Check that you\'re online and that location is turned on, then tap Try again. Indoors it can take a minute.</string>
+    <string name="family_try_again">Try again</string>
+    <string name="family_finish_anyway">Finish anyway</string>
+
+    <string name="family_based_on_title">Based on OwnTracks</string>
+    <string name="family_based_on_summary">Family Locator is built from the open-source OwnTracks app (owntracks.org), under the Eclipse Public License 1.0.</string>
+    <string name="family_home_title">Family Locator</string>
+    <string name="family_home_sharing">You\'re sharing your location with %1$s.</string>
+    <string name="family_home_paused">Your family can\'t see where you are while your phone is locked. Family Locator is only allowed to use your location while the app is open. Change Location to Allow all the time to fix it.</string>
+    <string name="family_home_fix">Allow location all the time</string>
+    <string name="family_home_opening">Opening the family map…</string>
+    <string name="family_home_open_map">Open family map</string>
+</resources>

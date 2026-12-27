@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Family Locator map pin (same as the website's icon), centred in the adaptive icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.155"
+        android:scaleY="0.155"
+        android:translateX="14.3"
+        android:translateY="11.5">
+        <path
+            android:fillColor="#38BDF8"
+            android:fillType="evenOdd"
+            android:pathData="M256,96c-75.1,0 -136,60.9 -136,136 0,98.4 115.5,206.7 125.9,216.2a15,15 0,0 0,20.2 0C276.5,438.7 392,330.4 392,232c0,-75.1 -60.9,-136 -136,-136zM256,288a56,56 0,1 1,0 -112a56,56 0,0 1,0 112z" />
+    </group>
+</vector>
